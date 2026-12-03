@@ -2263,6 +2263,23 @@ button, input, select, textarea {
   font-family: var(--font-mono);
 }
 
+.visitor-counter {
+  margin-top: 0.45rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.visitor-counter i {
+  color: var(--accent-cyan);
+}
+
+.visitor-count-value {
+  color: var(--text-primary);
+  font-weight: 700;
+  transition: opacity var(--transition-fast);
+}
+
 .footer-bottom {
   padding-top: 2rem;
   border-top: 1px solid var(--border-color);

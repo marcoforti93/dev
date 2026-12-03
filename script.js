@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   ContactFormHandler.init();
   ScrollAnimationManager.init();
   FooterManager.init();
+  VisitorCounterManager.init();
 });
 
 /* ==============================================================================
@@ -827,5 +828,67 @@ const FooterManager = {
 
     if (copyrightYearEl) copyrightYearEl.textContent = currentYear;
     if (currentYearEl) currentYearEl.textContent = currentYear;
+  }
+};
+
+/* ==============================================================================
+   10. CONTADOR DE VISITAS VISÍVEL (ABACUS API + CONTROLE POR SESSÃO)
+   ============================================================================== */
+const VisitorCounterManager = {
+  API_BASE: 'https://abacus.jasoncameron.dev',
+  NAMESPACE: 'marcoforti93-portfolio',
+  KEY: 'visitas',
+  SESSION_FLAG: 'marco_forti_visit_counted',
+
+  async init() {
+    const countEl = document.getElementById('visitor-count');
+    if (!countEl) return;
+
+    const alreadyCounted = this.isSessionCounted();
+    const primaryAction = alreadyCounted ? 'get' : 'hit';
+
+    try {
+      let value = await this.fetchCount(primaryAction);
+
+      // Caso o contador ainda não exista ao usar /get, inicializa com /hit
+      if (value === null && primaryAction === 'get') {
+        value = await this.fetchCount('hit');
+      }
+
+      if (typeof value === 'number' && Number.isFinite(value)) {
+        if (!alreadyCounted) {
+          this.markSessionCounted();
+        }
+        countEl.textContent = value.toLocaleString('pt-BR');
+      } else {
+        countEl.textContent = '--';
+      }
+    } catch {
+      countEl.textContent = '--';
+    }
+  },
+
+  async fetchCount(action) {
+    const url = `${this.API_BASE}/${action}/${this.NAMESPACE}/${this.KEY}`;
+    const response = await fetch(url, { method: 'GET', cache: 'no-store' });
+    if (!response.ok) return null;
+    const data = await response.json();
+    return typeof data?.value === 'number' ? data.value : null;
+  },
+
+  isSessionCounted() {
+    try {
+      return sessionStorage.getItem(this.SESSION_FLAG) === '1';
+    } catch {
+      return false;
+    }
+  },
+
+  markSessionCounted() {
+    try {
+      sessionStorage.setItem(this.SESSION_FLAG, '1');
+    } catch {
+      // Ignora caso o navegador bloqueie sessionStorage (ex: modo privado restrito)
+    }
   }
 };
