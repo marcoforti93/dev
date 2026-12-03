@@ -751,23 +751,38 @@ const ContactFormHandler = {
     element.parentElement.classList.remove('has-error');
   },
 
-  async submit() {
-    const originalContent = this.submitBtn.innerHTML;
-    this.submitBtn.disabled = true;
-    this.submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Enviando dados...</span>';
+  submit() {
+    const name = this.nameInput.value.trim();
+    const email = this.emailInput.value.trim();
+    const selectedOption = this.subjectSelect.options[this.subjectSelect.selectedIndex];
+    const subjectLabel = selectedOption ? selectedOption.text : this.subjectSelect.value;
+    const message = this.messageInput.value.trim();
 
-    // Simulação assíncrona de envio para API de mensageria
-    await new Promise(resolve => setTimeout(resolve, 1400));
+    const whatsappNumber = '5514998129779';
+    const whatsappText = [
+      'Olá Marco! Vim pelo seu portfólio e gostaria de conversar:',
+      '',
+      `*Nome:* ${name}`,
+      `*E-mail:* ${email}`,
+      `*Assunto:* ${subjectLabel}`,
+      `*Mensagem:* ${message}`
+    ].join('\n');
+
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappText)}`;
+
+    // Abre de forma síncrona dentro do evento submit para evitar bloqueio de pop-up
+    const popup = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    if (!popup) {
+      window.location.href = whatsappUrl;
+    }
 
     ToastManager.show(
-      `Obrigado, ${this.nameInput.value.trim()}! Sua mensagem foi enviada com sucesso. Retornarei em breve.`,
+      `Obrigado, ${name}! Redirecionando sua mensagem para o WhatsApp.`,
       'success',
-      5000
+      4500
     );
 
     this.form.reset();
-    this.submitBtn.disabled = false;
-    this.submitBtn.innerHTML = originalContent;
   }
 };
 

@@ -767,6 +767,18 @@ button, input, select, textarea {
   transform: translateY(-2px);
 }
 
+.btn-whatsapp {
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.28);
+}
+
+.btn-whatsapp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.42);
+  color: #ffffff;
+}
+
 .btn-sm {
   padding: 0.5rem 1rem;
   font-size: 0.85rem;
@@ -1169,6 +1181,151 @@ button, input, select, textarea {
 }
 
 /* --------------------------------------------------------------------------
+   10.5. SEÇÃO SERVIÇOS & SOLUÇÕES DIGITAIS
+   -------------------------------------------------------------------------- */
+.services-section {
+  padding: 5.5rem 0 6rem;
+  position: relative;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.service-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--primary-gradient);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(6, 182, 212, 0.4);
+  box-shadow: var(--shadow-md), 0 0 25px rgba(6, 182, 212, 0.14);
+}
+
+.service-card:hover::before {
+  opacity: 1;
+}
+
+.service-icon-box {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  margin-bottom: 1.25rem;
+}
+
+.service-icon-box.cyan {
+  background: rgba(6, 182, 212, 0.15);
+  color: var(--accent-cyan);
+}
+
+.service-icon-box.purple {
+  background: rgba(139, 92, 246, 0.15);
+  color: var(--accent-purple);
+}
+
+.service-icon-box.emerald {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--accent-emerald);
+}
+
+.service-icon-box.amber {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--accent-amber);
+}
+
+.service-title {
+  font-size: 1.25rem;
+  margin-bottom: 0.7rem;
+  color: var(--text-primary);
+}
+
+.service-desc {
+  font-size: 0.93rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 1.25rem;
+}
+
+.service-features {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.service-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.service-features li i {
+  color: var(--accent-emerald);
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.services-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.75rem 2rem;
+  background: var(--bg-card);
+  border: 1px solid rgba(37, 211, 102, 0.28);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.services-cta-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.services-cta-text strong {
+  font-size: 1.08rem;
+  color: var(--text-primary);
+}
+
+.services-cta-text span {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* --------------------------------------------------------------------------
    11. SEÇÃO HABILIDADES / TECH STACK
    -------------------------------------------------------------------------- */
 .skills-section {
@@ -1401,6 +1558,11 @@ button, input, select, textarea {
 .category-badge.systems {
   border-color: rgba(6, 182, 212, 0.4);
   color: var(--accent-cyan);
+}
+
+.category-badge.web {
+  border-color: rgba(16, 185, 129, 0.45);
+  color: var(--accent-emerald);
 }
 
 .category-badge.architecture {
@@ -1844,6 +2006,19 @@ button, input, select, textarea {
   flex-shrink: 0;
 }
 
+.quick-icon-box.whatsapp {
+  background: rgba(37, 211, 102, 0.16);
+  color: #25d366;
+}
+
+.contact-quick-card.whatsapp-card:hover {
+  border-color: #25d366;
+}
+
+.contact-quick-card.whatsapp-card:hover .quick-arrow {
+  color: #25d366;
+}
+
 .quick-icon-box.linkedin {
   background: rgba(10, 102, 194, 0.15);
   color: #0a66c2;
@@ -1913,6 +2088,12 @@ button, input, select, textarea {
   border-color: var(--accent-cyan);
   transform: translateY(-3px);
   box-shadow: 0 4px 15px rgba(6, 182, 212, 0.35);
+}
+
+.social-circle-link.whatsapp-pill:hover {
+  background: #25d366;
+  border-color: #25d366;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
 }
 
 /* Painel de Formulário */
@@ -2264,12 +2445,36 @@ button, input, select, textarea {
 }
 
 /* --------------------------------------------------------------------------
-   17. BOTÃO VOLTAR AO TOPO & TOAST NOTIFICATIONS
+   17. BOTÃO WHATSAPP FLUTUANTE, VOLTAR AO TOPO & TOAST NOTIFICATIONS
    -------------------------------------------------------------------------- */
-.back-to-top {
+.whatsapp-float {
   position: fixed;
   bottom: 2rem;
   right: 2rem;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 18px rgba(37, 211, 102, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.55rem;
+  z-index: 910;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.whatsapp-float:hover {
+  color: #ffffff;
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 8px 26px rgba(37, 211, 102, 0.58);
+}
+
+.back-to-top {
+  position: fixed;
+  bottom: 6rem;
+  right: 2.18rem;
   width: 46px;
   height: 46px;
   border-radius: 50%;
@@ -2345,6 +2550,14 @@ button, input, select, textarea {
   color: var(--accent-cyan);
 }
 
+.toast.warning {
+  border-left: 4px solid var(--accent-amber);
+}
+
+.toast.warning i {
+  color: var(--accent-amber);
+}
+
 @keyframes toast-in {
   to {
     transform: translateX(0);
@@ -2394,6 +2607,17 @@ button, input, select, textarea {
     max-width: 600px;
     margin: 0 auto;
     width: 100%;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .services-cta {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem;
   }
 
   .skills-grid {
@@ -2469,9 +2693,17 @@ button, input, select, textarea {
     text-align: center;
   }
 
-  .back-to-top {
+  .whatsapp-float {
     bottom: 1.25rem;
     right: 1.25rem;
+    width: 48px;
+    height: 48px;
+    font-size: 1.4rem;
+  }
+
+  .back-to-top {
+    bottom: 5rem;
+    right: 1.32rem;
   }
 
   .toast-container {
