@@ -148,8 +148,13 @@
         </ul>
       </nav>
 
-      <!-- Ações do Header (Alternador de Tema + Mobile Toggle) -->
+      <!-- Ações do Header (Alternador de Neve + Tema + Mobile Toggle) -->
       <div class="header-actions">
+        <!-- Botão Alternador de Neve -->
+        <button id="snow-toggle-btn" class="snow-toggle active" aria-label="Desativar efeito de neve" aria-pressed="true" title="Ativar ou desativar neve">
+          <i class="fa-solid fa-snowflake snow-icon" aria-hidden="true"></i>
+        </button>
+
         <!-- Botão Alternador de Tema -->
         <button id="theme-toggle-btn" class="theme-toggle" aria-label="Alternar modo claro e escuro" title="Alternar tema visual">
           <div class="toggle-track">
@@ -1492,6 +1497,9 @@
   <button id="back-to-top-btn" class="back-to-top" aria-label="Voltar ao topo da página" title="Subir para o topo">
     <i class="fa-solid fa-arrow-up"></i>
   </button>
+
+  <!-- Canvas de Neve Fina com Acúmulo Realista -->
+  <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
 
   <!-- Container de Notificações Toast -->
   <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
